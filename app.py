@@ -295,19 +295,19 @@ DRUGS = {
     },
 }
 PIXEL_PAW_SVG = """
-<svg width="60" height="60" viewBox="0 0 10 10" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
-  <rect x="2" y="1" width="1" height="2" fill="#D97B9F"/>
-  <rect x="4" y="1" width="2" height="2" fill="#D97B9F"/>
-  <rect x="7" y="1" width="1" height="2" fill="#D97B9F"/>
-  <rect x="1" y="3" width="1" height="2" fill="#FF9EBB"/>
-  <rect x="8" y="3" width="1" height="2" fill="#FF9EBB"/>
-  <rect x="3" y="4" width="4" height="1" fill="#D97B9F"/>
-  <rect x="2" y="5" width="6" height="3" fill="#FFD6E5"/>
-  <rect x="3" y="8" width="4" height="1" fill="#D97B9F"/>
-  <rect x="4" y="6" width="2" height="1" fill="#FF9EBB"/>
+<svg width="64" height="64" viewBox="0 0 12 12" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="3" width="2" height="2" fill="#D97B9F"/>
+  <rect x="3" y="3" width="1" height="1" fill="#FFD6E5"/>
+  <rect x="5" y="2" width="2" height="2" fill="#D97B9F"/>
+  <rect x="6" y="2" width="1" height="1" fill="#FFD6E5"/>
+  <rect x="8" y="3" width="2" height="2" fill="#D97B9F"/>
+  <rect x="9" y="3" width="1" height="1" fill="#FFD6E5"/>
+  <rect x="4" y="6" width="4" height="1" fill="#D97B9F"/>
+  <rect x="3" y="7" width="6" height="2" fill="#FFD6E5"/>
+  <rect x="4" y="9" width="4" height="1" fill="#D97B9F"/>
+  <rect x="5" y="7" width="2" height="1" fill="#FF9EBB"/>
 </svg>
 """
-
 PIXEL_HEART_SVG = """
 <svg width="44" height="40" viewBox="0 0 11 10" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
   <rect x="2" y="1" width="2" height="1" fill="#5E2B44"/>
