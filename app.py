@@ -294,7 +294,6 @@ DRUGS = {
         "note": "Use cautiously in seizure-prone patients or severe hepatic/renal dysfunction.",
     },
 }
-
 PIXEL_PAW_SVG = """
 <svg width="60" height="60" viewBox="0 0 10 10" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
   <rect x="2" y="1" width="1" height="2" fill="#D97B9F"/>
@@ -597,4 +596,10 @@ else:
                 [SAFE TO PROCEED] No rule conflicts detected for {drug_key} with current patient inputs.
             </div>
             """,
-   
+            unsafe_allow_html=True,
+        )
+
+    st.markdown("---")
+    if st.button("Confirm & Start New Case"):
+        reset_form()
+        st.rerun()
