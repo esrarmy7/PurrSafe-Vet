@@ -92,7 +92,6 @@ st.markdown(
         margin: 0;
     }
 
-    /* Prominent Alert Window (UH OH style adapted to Soft Y2K) */
     .alert-popup-window {
         background-color: #FFF9FC;
         border: 3px solid #E57399;
@@ -156,7 +155,6 @@ st.markdown(
         background-color: #FFFDFE !important;
     }
 
-    /* Soft lavender button that glows pink on hover */
     .stButton > button {
         font-family: 'Quicksand', sans-serif !important;
         font-size: 0.98rem !important;
@@ -297,16 +295,13 @@ DRUGS = {
     },
 }
 
-# Crisp Pixel Cat Paw Print (10x10)
 PIXEL_PAW_SVG = """
 <svg width="60" height="60" viewBox="0 0 10 10" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
-  <!-- Toe beans -->
   <rect x="2" y="1" width="1" height="2" fill="#D97B9F"/>
   <rect x="4" y="1" width="2" height="2" fill="#D97B9F"/>
   <rect x="7" y="1" width="1" height="2" fill="#D97B9F"/>
   <rect x="1" y="3" width="1" height="2" fill="#FF9EBB"/>
   <rect x="8" y="3" width="1" height="2" fill="#FF9EBB"/>
-  <!-- Main paw pad -->
   <rect x="3" y="4" width="4" height="1" fill="#D97B9F"/>
   <rect x="2" y="5" width="6" height="3" fill="#FFD6E5"/>
   <rect x="3" y="8" width="4" height="1" fill="#D97B9F"/>
@@ -314,7 +309,6 @@ PIXEL_PAW_SVG = """
 </svg>
 """
 
-# Pixel Heart Sparkle for Alert Window
 PIXEL_HEART_SVG = """
 <svg width="44" height="40" viewBox="0 0 11 10" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
   <rect x="2" y="1" width="2" height="1" fill="#5E2B44"/>
@@ -353,7 +347,6 @@ def reset_form():
         st.session_state[k] = v
 
 
-# Header Window
 st.markdown(
     f"""
     <div class="pixel-window">
@@ -377,7 +370,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Window 1: Patient & Medication Input
 st.markdown(
     """
     <div class="pixel-window">
@@ -436,7 +428,6 @@ conditions = st.multiselect(
     key="conditions",
 )
 
-# Window 2: Lab Panel Input
 st.markdown(
     """
     <div class="pixel-window" style="margin-top: 16px;">
@@ -463,7 +454,6 @@ with l2:
 with l3:
     alt = st.number_input("ALT (U/L)", min_value=0.0, max_value=1000.0, step=1.0, key="alt")
 
-# Window 3: Inference Engine Output
 st.markdown(
     """
     <div class="pixel-window" style="margin-top: 16px;">
@@ -522,7 +512,6 @@ else:
     m1.metric("Calculated Dose (mg)", f"{mg_total:.3f} mg")
     m2.metric("Volume to Administer (ml)", f"{ml_total:.3f} ml")
 
-    # Formula Box
     st.markdown(
         f"""
         <div class="pixel-window" style="margin-top: 12px; margin-bottom: 12px;">
@@ -547,7 +536,6 @@ else:
         unsafe_allow_html=True,
     )
 
-    # Lab Evaluation
     flags = []
     ranges = LAB_RANGES[species]
     lab_inputs = {"HGB": hgb, "WBC": wbc, "Creatinine": creat, "Urea": urea, "ALT": alt}
@@ -566,7 +554,6 @@ else:
         else:
             st.write(f"• **{r['name']}**: Normal ({val} {r['unit']})")
 
-    # Conflict Rule Check
     matched_conds = [c for c in conditions if c in drug["conds"]]
     matched_flags = [f for f in flags if f in drug["flags"]]
 
@@ -597,4 +584,17 @@ else:
                 </div>
             </div>
             """,
-            unsafe_allow_htm
+            unsafe_allow_html=True,
+        )
+        if not st.session_state.alert_ack:
+            if st.button("Got it, I reviewed the alert~"):
+                st.session_state.alert_ack = True
+                st.rerun()
+    else:
+        st.markdown(
+            f"""
+            <div class="status-safe">
+                [SAFE TO PROCEED] No rule conflicts detected for {drug_key} with current patient inputs.
+            </div>
+            """,
+   
